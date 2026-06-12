@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
             answerElement.value = '';
             resultElement.textContent = '';
         } else {
-            questionElement.textContent = 'Quiz Completed!';
+            questionElement.textContent = '🎉Quiz Completed!';
             answerElement.style.display = 'none';
             submitButton.style.display = 'none';
             resultElement.textContent = `Your Final Score: ${score}/${questions.length}`;
@@ -43,6 +43,12 @@ document.addEventListener('DOMContentLoaded', () => {
         currentQuestion++;
         setTimeout(showQuestion, 1000);
     });
+    
+answerElement.addEventListener('keypress', (event) => {
+    if (event.key === 'Enter') {
+        submitButton.click();
+    }
+});
 
     showQuestion();
 });
